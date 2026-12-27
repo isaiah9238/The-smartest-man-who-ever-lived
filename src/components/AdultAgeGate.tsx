@@ -70,6 +70,10 @@ export function AdultAgeGate({ onVerified }: AdultAgeGateProps) {
             Based on the date of birth entered, you do not meet the 18+ age requirement for <span className="text-[#ECEAE4]">After the Quiet</span> and the live Steven Bish AI conversation.
           </p>
 
+          <p className="mt-4 font-serif text-base italic text-[#D9A441]">
+            &ldquo;If you are an adult you should know how to read a book.&rdquo;
+          </p>
+
           <div className="mt-8 border-t border-white/10 pt-6">
             <button
               type="button"
@@ -109,12 +113,22 @@ export function AdultAgeGate({ onVerified }: AdultAgeGateProps) {
           id="adult-gate-heading"
           className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#F7F4EC] sm:text-4xl"
         >
-          Confirm you are 18 or older to enter.
+          Confirm you are 18 or older to open this book.
         </h1>
 
         <p className="mt-4 text-sm leading-[1.75] text-[#B8BCC6]">
-          This interactive narrative and live conversation with Steven Bish explore mature adult themes—including coma trauma, family estrangement, pandemic isolation, and unvarnished adult dialogue. Entry is restricted to adult viewers aged 18+.
+          This is an interactive book where you read, imagine the experience, and become the Author as you turn the pages—paired with live adult dialogue with Steven Bish. Entry is restricted to adult readers aged 18+.
         </p>
+
+        <div
+          data-testid="adult-book-disclaimer"
+          className="mt-6 border-y border-[#D9A441]/30 py-4"
+        >
+          <p className="font-mono text-xs text-[#D9A441]">Adult Reader Disclaimer</p>
+          <p className="mt-1.5 font-serif text-xl italic text-[#F7F4EC]">
+            &ldquo;If you are an adult you should know how to read a book.&rdquo;
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
           <fieldset>

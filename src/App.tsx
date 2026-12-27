@@ -15,7 +15,11 @@ import {
   clearImaginationNote,
   createDefaultBookPreferences,
   deserializeBookPreferences,
+  resetChapterRevision,
+  saveChapterRevision,
   saveImaginationNote,
+  setReaderAuthorName,
+  validateChapterRevision,
   validateImaginationNote,
   type BookFontSize,
   type BookPaperTheme,
@@ -155,6 +159,9 @@ export default function App() {
       readingMode: prev.readingMode,
       paperTheme: prev.paperTheme,
       fontSize: prev.fontSize,
+      authorName: prev.authorName,
+      imaginationNotes: prev.imaginationNotes,
+      chapterRevisions: prev.chapterRevisions,
     }));
     setActiveTab('story');
     setFocusedArtifactId(null);
@@ -228,6 +235,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleSetAuthorName = (name: string) => {
+    setBookPrefs((prev) => setReaderAuthorName(prev, name));
+  };
+
   const handleSaveImaginationNote = (
     chapterId: string,
     rawText: string,
@@ -240,6 +251,20 @@ export default function App() {
 
   const handleClearImaginationNote = (chapterId: string) => {
     setBookPrefs((prev) => clearImaginationNote(prev, chapterId));
+  };
+
+  const handleSaveChapterRevision = (
+    chapterId: string,
+    rawRevision: string,
+  ): string | undefined => {
+    const check = validateChapterRevision(rawRevision);
+    if (!check.valid) return check.error;
+    setBookPrefs((prev) => saveChapterRevision(prev, chapterId, rawRevision).prefs);
+    return undefined;
+  };
+
+  const handleResetChapterRevision = (chapterId: string) => {
+    setBookPrefs((prev) => resetChapterRevision(prev, chapterId));
   };
 
   if (!adultVerified) {
@@ -277,8 +302,11 @@ export default function App() {
             onChangePaperTheme={handleChangePaperTheme}
             onChangeFontSize={handleChangeFontSize}
             onSelectBookPage={handleSelectBookPage}
+            onSetAuthorName={handleSetAuthorName}
             onSaveImaginationNote={handleSaveImaginationNote}
             onClearImaginationNote={handleClearImaginationNote}
+            onSaveChapterRevision={handleSaveChapterRevision}
+            onResetChapterRevision={handleResetChapterRevision}
             onSwitchToRemix={() => {
               setBookPrefs((prev) => ({ ...prev, readingMode: 'remix' }));
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -338,12 +366,18 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 text-xs text-[#8D919C] sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-serif text-sm text-[#B4B8C2]">
-              After the Quiet · Steven Bish Memory Reconstruction
+              After the Quiet · An Interactive Book Where the Author Is the Reader
             </span>
             <span aria-hidden="true" className="text-white/25">
               ·
             </span>
             <span className="font-mono text-[#D9A441]">18+ Adult Viewers Only</span>
+            <span aria-hidden="true" className="text-white/25">
+              ·
+            </span>
+            <span className="font-serif italic text-[#CFD2DA]">
+              &ldquo;If you are an adult you should know how to read a book.&rdquo;
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <span className="font-mono tabular-nums">

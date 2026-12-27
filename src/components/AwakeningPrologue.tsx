@@ -119,15 +119,15 @@ export function AwakeningPrologue({
       <section className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-end px-6 pb-14 pt-16 lg:px-8 lg:pb-20">
         <div className="max-w-2xl">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#D9A441]">
-            <span>Recovery Ward 4B</span>
+            <span>An Interactive Book</span>
+            <span aria-hidden="true" className="text-white/35">
+              ·
+            </span>
+            <span className="text-[#C8CCD4]">The Author Is the Reader</span>
             <span aria-hidden="true" className="text-white/35">
               ·
             </span>
             <span className="text-[#C8CCD4]">Coma Amnesia</span>
-            <span aria-hidden="true" className="text-white/35">
-              ·
-            </span>
-            <span className="text-[#C8CCD4]">Six Fractured Chapters</span>
           </div>
 
           <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#F7F4EC] sm:text-5xl lg:text-6xl">
@@ -135,7 +135,7 @@ export function AwakeningPrologue({
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-[1.75] tracking-[0.01em] text-[#D8DAE0] sm:text-lg">
-            You wake from a coma with your memories out of order. Steven Bish—twin to his sister, smarter than anyone in the family—told you to leave on Maple Avenue, then became your real friend on his porch. COVID scrambled the signal until neither of you could tell friendship from fighting like children.
+            Read the book, imagine the experience, and revise or write directly onto its pages—here, the person reading the book is its Author. Piece together why Steven Bish told you to leave on Maple Avenue, how you became real friends on his porch, and how COVID blurred friendship and fighting like children.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
